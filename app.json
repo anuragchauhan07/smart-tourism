@@ -32,7 +32,20 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Safar uses your photo library so you can submit an ID image for verification."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Safar uses your microphone only when you press and hold SOS to record an audio message."
+        }
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

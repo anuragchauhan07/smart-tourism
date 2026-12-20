@@ -4,14 +4,15 @@ import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { AppIcon, BrandMark, colors, Eyebrow, Page } from "../components/Design";
 import { ActionButton } from "../components/ActionButton";
-import { getCurrentUser } from "../lib/local-auth";
+import { supabase } from "../lib/supabase";
 
 export default function WelcomeScreen() {
   useEffect(() => {
     let active = true;
-    getCurrentUser()
-      .then((user) => {
-        if (active && user) router.replace("/(tabs)/home");
+    supabase?.auth.getSession()
+      .then(({ data, error }) => {
+        if (error) console.error("Could not restore the Safar session.", error);
+        if (active && data.session) router.replace("/(tabs)/home");
       })
       .catch((error: unknown) => {
         console.error("Could not load the saved Safar profile.", error);

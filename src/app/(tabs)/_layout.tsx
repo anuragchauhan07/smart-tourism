@@ -5,7 +5,7 @@ const tabIcons = {
   home: "home",
   alerts: "bell",
   safety: "shield",
-  discover: "compass",
+  discover: "leaf",
 } as const;
 
 export default function TabLayout() {
@@ -27,7 +27,7 @@ export default function TabLayout() {
     >
       <Tabs.Screen
         name="home"
-        options={{ title: "Home", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.home} color={String(color)} size={21} /> }}
+        options={{ title: "Itinerary", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.home} color={String(color)} size={21} /> }}
       />
       <Tabs.Screen
         name="alerts"
@@ -35,11 +35,11 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="safety"
-        options={{ title: "Safety", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.safety} color={String(color)} size={21} /> }}
+        options={{ title: "SOS", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.safety} color={String(color)} size={21} /> }}
       />
       <Tabs.Screen
         name="discover"
-        options={{ title: "Discover", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.discover} color={String(color)} size={21} /> }}
+        options={{ title: "Profile", tabBarIcon: ({ color }) => <AppIcon name={tabIcons.discover} color={String(color)} size={21} /> }}
       />
     </Tabs>
   );
